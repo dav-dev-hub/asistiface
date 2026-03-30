@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual del Sistema</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Manual del Sistema</h1>
+    <p>Guía de uso del sistema de reconocimiento facial</p>
+</header>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="manual.html">Manual</a>
+    <a href="contacto.html">Contacto</a>
+</nav>
+
+
+
+<section>
+    <h2>Registro de estudiantes</h2>
+
+    <ol>
+        
+        <li>Seleccionar Opciones: registrar nuevo estudiante</li>
+        <li>Ingresar nombre completo y curso</li>
+        <li>Presiona el boton de captura para verificar que el estudiante este bien posicionado</li>
+        <li>En el programa presiona tomar foto repetidamente hasta completar las 20 fotos</li>
+    </ol>
+	<p>Recomendacion: Verificar que haya buena luz al momento de añadir al estudiante  y que este bien posicionado mirando la camara <br>Mover ligeramente la cabeza hacia los lados y arriba y abajo mientras se toman las fotos</p>
+</section>
+
+<section>
+    <h2>Funcionamiento técnico del sistema</h2>
+
+    <p>
+        El sistema funciona de forma completamente autónoma sin necesidad de
+        intervención del usuario.
+    </p>
+
+    <ol>
+        <li>El computador inicia automáticamente en Ubuntu</li>
+        <li>El sistema se ejecuta mediante autoarranque</li>
+        <li>La ESP32-CAM crea un punto de acceso (AP)</li>
+        <li>El sistema se conecta por HTTP</li>
+        <li>El estudiante presiona el botón</li>
+        <li>La cámara captura la imagen</li>
+        <li>La imagen se envía al servidor local</li>
+        <li>OpenCV detecta el rostro con Haar Cascade</li>
+        <li>Se compara con las 20 imágenes del estudiante</li>
+        <li>Se calcula el nivel de confianza</li>
+        <li>Se identifica al estudiante</li>
+        <li>Se registra la asistencia</li>
+        <li>Se verifica si hay USB</li>
+        <li>Se copia la información automáticamente</li>
+    </ol>
+</section>
+
+<section>
+    <h2>Arquitectura del sistema</h2>
+
+    <ul>
+        <li>ESP32-CAM</li>
+        <li>Red directa AP</li>
+        <li>HTTP</li>
+        <li>Ubuntu</li>
+        <li>Python</li>
+        <li>OpenCV</li>
+        <li>Openpyxl</li>
+        <li>Base de datos por carpetas</li>
+        <li>Respaldo USB</li>
+        <li>Interfaz gráfica</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Estructura física</h2>
+
+    <ul>
+        <li>Caja en madera tipo triplex</li>
+        <li>Computador protegido</li>
+        <li>ESP32-CAM fija en la pared</li>
+        <li>Botón externo suspendido</li>
+        <li>Acceso solo a puertos USB</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Generación de registros</h2>
+
+    <p>
+        El sistema genera automáticamente archivos Excel utilizando la
+        biblioteca Openpyxl.
+    </p>
+
+    <ol>
+        <li>El sistema busca en el archivo la hoja del curso en la que se encuentra el estudiante</li>
+        <li>Registra la asistencia en el dia correspondiente </li>
+        <li>Guarda la Fecha y hora en un comentario</li>
+        <li>Copia automática y respaldo en USB cada que un estudiante se registra</li>
+    </ol>
+</section>
+
+<section>
+    <h2>Recomendaciones</h2>
+
+    <ul>
+        <li>Mantener la caja limpia</li>
+        <li>Evitar correr o jugar cerca</li>
+        <li>Verificar que haya luz</li>
+        <li>Insertar usb para respaldar la informacion</li>
+    </ul>
+</section>
+
+<footer>
+    <p>Proyecto desarrollado por Jesús Ramos - 2026</p>
+    <p>Sistema de reconocimiento facial autónomo</p>
+</footer>
+
+</body>
+</html>

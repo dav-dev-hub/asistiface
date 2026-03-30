@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asistiface</title>
+    <link rel="stylesheet" href="estilos.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<header>
+	<h1>Asistiface</h1>
+	<p>Sistema de reconocimiento facial autónomo</p>
+</header>
+<section class="indice">
+    <h2>Contenido del proyecto Asistiface</h2>
+
+    <div class="menu-indice">
+        <a href="#sobre">Sobre el proyecto</a>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#problematica">Problemática</a>
+        <a href="#funcionamiento">Funcionamiento</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#estructura">Estructura física</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#retos">Retos técnicos</a>
+        <a href="#implementacion">Implementación</a>
+        <a href="#ventajas">Ventajas</a>
+    </div>
+</section>
+
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="manual.html">Manual</a>
+    <a href="contacto.html">Contacto</a>
+</nav>
+
+<section id="sobre">
+    <h2>Sobre el proyecto</h2>
+
+    <p>
+        El Sistema de Control de Acceso para Restaurante Escolar es una solución tecnológica
+        diseñada para automatizar el registro de estudiantes mediante reconocimiento facial,
+        eliminando procesos manuales como listas físicas, tarjetas o registros escritos.
+    </p>
+
+    <p>
+        El proyecto implementa una arquitectura distribuida compuesta por un módulo de captura
+        de imágenes, un servidor de procesamiento y una base de datos estructurada, permitiendo
+        la identificación automática de los estudiantes y el registro de su ingreso en tiempo real.
+    </p>
+
+    <p>
+        Está orientado a instituciones educativas con infraestructura limitada, ofreciendo
+        una solución de bajo costo, portable y funcional en red local sin necesidad de conexión a internet.
+    </p>
+</section>
+
+<section id="objetivo">
+    <h2>Objetivo del sistema</h2>
+
+    <p>
+        Desarrollar un sistema automático de reconocimiento facial que permita registrar la
+        asistencia de estudiantes al restaurante escolar de forma rápida, segura y eficiente,
+        reduciendo tiempos de espera y optimizando la gestión institucional.
+    </p>
+</section>
+
+<section id="problematica">
+    <h2>Problemática que resuelve</h2>
+
+    <ul>
+        <li>Filas largas en horas de almuerzo</li>
+        <li>Registro manual de estudiantes</li>
+        <li>Pérdida de tiempo en el control de asistencia</li>
+        <li>Uso de tarjetas o listas físicas</li>
+        <li>Posibles errores humanos en el registro</li>
+        <li>Alto costo de sistemas comerciales</li>
+    </ul>
+</section>
+
+<section id="funcionamiento">
+    <h2>Funcionamiento técnico del sistema</h2>
+
+    <p>
+        El sistema de reconocimiento facial fue diseñado para funcionar de forma
+        completamente autónoma dentro de una institución educativa, sin necesidad
+        de intervención técnica por parte de los docentes o administradores.
+    </p>
+
+    <p>
+        La arquitectura del sistema está basada en un módulo de captura ESP32-CAM,
+        un servidor local en Ubuntu y un software de reconocimiento facial
+        desarrollado en Python utilizando OpenCV.
+    </p>
+
+    <h3>Proceso de funcionamiento</h3>
+
+    <ol>
+        <li>El computador se enciende y el sistema inicia automáticamente en Ubuntu.</li>
+
+        <li>El programa se ejecuta de manera automática mediante autoarranque (.desktop).</li>
+
+        <li>La ESP32-CAM crea un punto de acceso (AP) y establece conexión directa con el computador.</li>
+
+        <li>El sistema se conecta automáticamente a la cámara mediante HTTP.</li>
+
+        <li>El estudiante se ubica frente al sistema.</li>
+
+        <li>El estudiante presiona el botón de captura.</li>
+
+        <li>La ESP32-CAM toma la imagen del rostro.</li>
+
+        <li>La imagen se envía al servidor local a través de red directa.</li>
+
+        <li>El sistema detecta el rostro utilizando Haar Cascade.</li>
+
+        <li>El rostro es comparado con la base de datos mediante OpenCV.</li>
+
+        <li>Se analizan aproximadamente 20 imágenes por estudiante para garantizar alta precisión.</li>
+
+        <li>Se calcula el nivel de confianza del reconocimiento.</li>
+
+        <li>Si el nivel de confianza es alto, el estudiante es identificado.</li>
+
+        <li>Se registra la asistencia con fecha y hora.</li>
+
+        <li>El sistema verifica automáticamente si hay una memoria USB conectada.</li>
+
+        <li>Si hay USB, se copia o actualiza la base de datos y las listas de asistencia.</li>
+
+        <li>Si no hay USB, la información se guarda en el computador.</li>
+
+        <li>La interfaz muestra la imagen del estudiante reconocido.</li>
+
+        <li>En la consola se muestra el nombre, grado, lista registrada y nivel de confianza.</li>
+    </ol>
+</section>
+<section>
+    <h2>Diagrama de funcionamiento del sistema Asistiface</h2>
+
+    <p>
+        El siguiente diagrama muestra la arquitectura general del sistema y el flujo
+        de datos desde la captura de imagen hasta el registro de asistencia.
+    </p>
+
+    <div class="diagrama">
+
+        <div class="bloque">
+            <h3>ESP32-CAM</h3>
+            <p>Captura de imagen</p>
+        </div>
+
+        <div class="flecha">→</div>
+
+        <div class="bloque">
+            <h3>Red AP</h3>
+            <p>Conexión directa</p>
+        </div>
+
+        <div class="flecha">→</div>
+
+        <div class="bloque">
+            <h3>Ubuntu</h3>
+            <p>Servidor local</p>
+        </div>
+
+        <div class="flecha">→</div>
+
+        <div class="bloque">
+            <h3>OpenCV</h3>
+            <p>Reconocimiento facial</p>
+        </div>
+
+        <div class="flecha">→</div>
+
+        <div class="bloque">
+            <h3>Excel</h3>
+            <p>Registro de asistencia</p>
+        </div>
+
+        <div class="flecha">→</div>
+
+        <div class="bloque">
+            <h3>USB</h3>
+            <p>Respaldo automático</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="arquitectura">
+    <h2>Arquitectura del sistema</h2>
+
+    <ul>
+        <li>Módulo de captura: ESP32-CAM</li>
+        <li>Conexión: Red directa mediante punto de acceso (AP)</li>
+        <li>Protocolo de comunicación: HTTP</li>
+        <li>Servidor: Computador con Ubuntu</li>
+        <li>Lenguaje de programación: Python</li>
+        <li>Biblioteca principal: OpenCV</li>
+        <li>Base de datos: Carpetas organizadas por cursos y estudiantes</li>
+        <li>Imágenes por estudiante: 20</li>
+        <li>Inicio automático: Autoarranque .desktop</li>
+        <li>Respaldo: Copia automática en memoria USB</li>
+        <li>Interfaz: Visualización del reconocimiento</li>
+    </ul>
+</section>
+<section id="estructura">
+    <h2>Estructura física del sistema</h2>
+
+    <p>
+        El sistema se encuentra instalado dentro de una estructura de protección
+        fabricada en madera tipo triplex, diseñada para garantizar seguridad,
+        estabilidad y facilidad de uso dentro del entorno escolar.
+    </p>
+
+    <ul>
+        <li>Caja de protección en madera</li>
+        <li>Computador protegido dentro de la estructura</li>
+        <li>ESP32-CAM fijada en la pared</li>
+        <li>Altura ajustada para estudiantes altos y bajos</li>
+        <li>Botón de captura externo</li>
+        <li>Botón conectado mediante cable</li>
+        <li>Acceso solo a USB, teclado y mouse</li>
+    </ul>
+
+    <p>
+        El botón de captura se dejó suspendido para facilitar el uso por parte
+        de los estudiantes, permitiendo que puedan accionar el sistema mientras
+        dirigen su rostro hacia la cámara ubicada en la pared.
+    </p>
+</section>
+<section id="tecnologias">
+    <h2>Tecnologías usadas</h2>
+
+    <ul>
+        <li>Python</li>
+        <li>OpenCV</li>
+        <li>ESP32-CAM</li>
+        <li>Ubuntu</li>
+        <li>Openpyxl</li>
+        <li>Interfaz gráfica</li>
+        <li>Base de datos estructurada</li>
+        <li>Red local offline</li>
+        <li>Software ejecutable (.exe)</li>
+        <li>Software libre</li>
+        <li>Sistema autónomo</li>
+    </ul>
+</section>
+<section id="implementacion">
+    <h2>Implementación real del sistema</h2>
+
+    <p>
+        El sistema fue instalado en un equipo proporcionado por la institución
+        educativa, funcionando de manera autónoma dentro del restaurante escolar.
+    </p>
+
+    <p>
+        El computador opera con Ubuntu y ejecuta automáticamente el sistema al encenderse,
+        conectándose de forma directa a la ESP32-CAM y mostrando únicamente la interfaz
+        de reconocimiento al estudiante.
+    </p>
+
+    <ul>
+        <li>Inicio automático del sistema</li>
+        <li>Funcionamiento sin internet</li>
+        <li>Software libre</li>
+        <li>Protección física en caja de madera</li>
+        <li>Respaldo automático en USB</li>
+        <li>Interfaz visible solo para estudiantes</li>
+    </ul>
+</section>
+<section id="retos">
+    <h2>Retos técnicos enfrentados</h2>
+
+    <ul>
+        <li>Optimización del envío de imágenes</li>
+        <li>Funcionamiento completamente offline</li>
+        <li>Estructuración de la base de datos</li>
+        <li>Integración entre hardware y software</li>
+        <li>Empaquetado del sistema en ejecutable portable</li>
+        <li>Garantizar rapidez en el reconocimiento</li>
+    </ul>
+</section>
+<section id="ventajas">
+    <h2>Ventajas del sistema</h2>
+
+    <ul>
+        <li>Bajo costo de implementación</li>
+        <li>No requiere internet</li>
+        <li>Software libre</li>
+        <li>Fácil instalación</li>
+        <li>Portable</li>
+        <li>Escalable a empresas e instituciones</li>
+        <li>Registro automático de asistencia</li>
+        <li>Reducción de filas</li>
+    </ul>
+</section>
+<section>
+    <h2>Acceder al manual</h2>
+    <a class="boton" href="manual.html">Ver Manual</a>
+</section>
+
+<footer>
+    <p>Asistiface Sistema de reconocimiento facial autonomog - 2026</p>
+</footer>
+
+</body>
+</html>
